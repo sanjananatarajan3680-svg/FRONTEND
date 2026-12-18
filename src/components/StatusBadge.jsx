@@ -1,0 +1,1 @@
+const labels={NOT_REQUESTED:'Not requested',PENDING:'Pending',APPROVED:'Approved',REJECTED:'Rejected',ADMIN:'Managed by admin'};export default function StatusBadge({status}){return <span className={`status status-${String(status||'').toLowerCase()}`}>{labels[status]||status||'Unknown'}</span>}

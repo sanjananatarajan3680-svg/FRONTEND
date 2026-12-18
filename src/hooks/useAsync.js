@@ -1,0 +1,2 @@
+import {useCallback,useEffect,useState} from 'react';
+export default function useAsync(fn,deps=[]){const [data,setData]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState('');const reload=useCallback(async()=>{setLoading(true);setError('');try{setData(await fn());}catch(e){setError(e.message||'Something went wrong');}finally{setLoading(false);}},deps);useEffect(()=>{reload();},[reload]);return {data,loading,error,reload,setData};}
